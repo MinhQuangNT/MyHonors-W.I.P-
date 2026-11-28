@@ -5,5 +5,7 @@ public record PostResponse(
         String authorName,
         String content,
         String timestamp,
-        boolean isFromProfessor
+        boolean isFromProfessor,
+        int score,
+        int viewerVote
 ) {}
