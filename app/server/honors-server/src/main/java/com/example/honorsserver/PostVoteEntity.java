@@ -1,3 +1,7 @@
+package com.example.honorsserver;
+
+import java.util.UUID;
+
 import jakarta.persistence.Entity;
 import jakarta.persistence.Column;
 import jakarta.persistence.FetchType;
