@@ -6,6 +6,8 @@ public class Post {
     private String content;
     private String timestamp;
     private boolean isFromProfessor;
+    private int score;
+    private int viewerVote;
 
     public Post() {}
 
@@ -36,4 +38,6 @@ public class Post {
     public boolean isFromProfessor() {
         return isFromProfessor;
     }
+    public int getScore() { return score; }
+    public int getViewerVote() { return viewerVote; }
 }

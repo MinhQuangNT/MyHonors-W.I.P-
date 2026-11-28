@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <group android:checkableBehavior="single">
+        <item
+            android:id="@+id/sortHot"
+            android:checkable="true"
+            android:icon="@drawable/ic_sort_hot"
+            android:title="@string/sort_hot" />
+        <item
+            android:id="@+id/sortTop"
+            android:checkable="true"
+            android:icon="@drawable/ic_sort_top"
+            android:title="@string/sort_top" />
+        <item
+            android:id="@+id/sortRecent"
+            android:checkable="true"
+            android:icon="@drawable/ic_sort_recent"
+            android:title="@string/sort_recent" />
+    </group>
+</menu>

@@ -1,3 +1,10 @@
 <resources>
     <string name="app_name">yikyakClone_java</string>
+    <string name="board_title">Honors Board</string>
+    <string name="sort_hot">Hot</string>
+    <string name="sort_top">Top</string>
+    <string name="sort_recent">Recent</string>
+    <string name="sort_description">Sort posts. Current order: %1$s</string>
+    <string name="upvote">Upvote post</string>
+    <string name="downvote">Downvote post</string>
 </resources>

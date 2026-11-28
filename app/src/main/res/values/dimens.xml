@@ -1,0 +1,4 @@
+<resources>
+    <dimen name="sort_popup_width">184dp</dimen>
+    <dimen name="sort_popup_elevation">8dp</dimen>
+</resources>

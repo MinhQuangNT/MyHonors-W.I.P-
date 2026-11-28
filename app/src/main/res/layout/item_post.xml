@@ -26,7 +26,7 @@
             app:layout_constraintTop_toTopOf="parent"
             app:layout_constraintEnd_toStartOf="@id/tvProfessorBadge" />
 
-        <!-- Professor badge — hidden for students -->
+        <!-- Professor badge, hidden for students -->
         <TextView
             android:id="@+id/tvProfessorBadge"
             android:layout_width="wrap_content"
@@ -64,6 +64,46 @@
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@id/tvTimestamp" />
+
+        <LinearLayout
+            android:id="@+id/llVoteControls"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/tvContent">
+
+            <ImageButton
+                android:id="@+id/tvUpvote"
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                android:background="@drawable/vote_button_background"
+                android:contentDescription="@string/upvote"
+                android:src="@drawable/ic_vote_up"
+                app:tint="@color/vote_arrow" />
+
+            <TextView
+                android:id="@+id/tvVoteScore"
+                android:layout_width="44dp"
+                android:layout_height="42dp"
+                android:gravity="center"
+                android:text="0"
+                android:textColor="#3F51B5"
+                android:textSize="17sp"
+                android:textStyle="bold" />
+
+            <ImageButton
+                android:id="@+id/tvDownvote"
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                android:background="@drawable/vote_button_background"
+                android:contentDescription="@string/downvote"
+                android:src="@drawable/ic_vote_down"
+                app:tint="@color/vote_arrow" />
+        </LinearLayout>
 
     </androidx.constraintlayout.widget.ConstraintLayout>
 

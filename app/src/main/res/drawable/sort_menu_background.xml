@@ -1,0 +1,8 @@
+<ripple xmlns:android="http://schemas.android.com/apk/res/android" android:color="#33FFFFFF">
+    <item>
+        <selector>
+            <item android:state_checked="true" android:drawable="@color/sort_selected" />
+            <item android:drawable="@color/sort_surface" />
+        </selector>
+    </item>
+</ripple>
