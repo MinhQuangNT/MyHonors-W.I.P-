@@ -8,20 +8,21 @@ import android.view.ViewGroup;
 import android.widget.ImageButton;
 import android.widget.TextView;
 
-import java.util.List;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 
 public class PostAdapter extends RecyclerView.Adapter<PostAdapter.PostViewHolder> {
+
     public interface OnVoteSelectedListener {
         void onVoteSelected(Post post, int value);
     }
-    private final List<Post> posts;
+
     private final Map<String, Integer> pendingVotes = new HashMap<>();
+    private final List<Post> posts;
     private final OnVoteSelectedListener voteSelectedListener;
 
-    public PostAdapter(List<Post> posts, OnVoteSelectedListener voteSelectedListener)
-    {
+    public PostAdapter(List<Post> posts, OnVoteSelectedListener voteSelectedListener) {
         this.posts = posts;
         this.voteSelectedListener = voteSelectedListener;
     }
@@ -66,6 +67,11 @@ public class PostAdapter extends RecyclerView.Adapter<PostAdapter.PostViewHolder
         return true;
     }
 
+    void finishVote(String postId, Post savedPost) {
+        pendingVotes.remove(postId);
+        updateVoteRow(postId, savedPost);
+    }
+
     private void updateVoteRow(String postId, Post savedPost) {
         for (int i = 0; i < posts.size(); i++) {
             if (postId.equals(posts.get(i).getId())) {
@@ -74,11 +80,6 @@ public class PostAdapter extends RecyclerView.Adapter<PostAdapter.PostViewHolder
                 return;
             }
         }
-    }
-
-    void finishVote(String postId, Post savedPost) {
-        pendingVotes.remove(postId);
-        updateVoteRow(postId, savedPost);
     }
 
     @Override
@@ -91,16 +92,15 @@ public class PostAdapter extends RecyclerView.Adapter<PostAdapter.PostViewHolder
         TextView tvVoteScore;
         ImageButton tvUpvote, tvDownvote;
 
-
         PostViewHolder(@NonNull View itemView) {
             super(itemView);
             tvAuthorName = itemView.findViewById(R.id.tvAuthorName);
             tvContent = itemView.findViewById(R.id.tvContent);
             tvTimestamp = itemView.findViewById(R.id.tvTimestamp);
             tvProfessorBadge = itemView.findViewById(R.id.tvProfessorBadge);
-            tvVoteScore = itemView.findViewById(R.id.tvVoteScore);
             tvUpvote = itemView.findViewById(R.id.tvUpvote);
             tvDownvote = itemView.findViewById(R.id.tvDownvote);
+            tvVoteScore = itemView.findViewById(R.id.tvVoteScore);
         }
     }
 

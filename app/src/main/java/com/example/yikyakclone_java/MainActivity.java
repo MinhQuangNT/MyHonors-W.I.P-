@@ -3,39 +3,32 @@ package com.example.yikyakclone_java;
 import androidx.activity.result.ActivityResultLauncher;
 import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.appcompat.app.AppCompatActivity;
-import androidx.appcompat.widget.PopupMenu;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowCompat;
 import androidx.core.view.WindowInsetsCompat;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
-import android.content.Intent;
+import androidx.swiperefreshlayout.widget.SwipeRefreshLayout;
+
 import android.graphics.drawable.ColorDrawable;
 import android.graphics.drawable.Drawable;
+import android.content.Intent;
 import android.os.Bundle;
 import android.util.Log;
 import android.view.Gravity;
 import android.view.MenuItem;
 import android.view.ViewGroup;
+import android.view.View;
 import android.widget.ImageButton;
 import android.widget.PopupWindow;
 import android.widget.Toast;
-import androidx.swiperefreshlayout.widget.SwipeRefreshLayout;
-import android.graphics.Color;
-import android.view.Menu;
-import android.view.View;
-import android.widget.TextView;
-
 
 import com.google.android.material.floatingactionbutton.FloatingActionButton;
 import com.google.android.material.navigation.NavigationView;
 
-import java.text.SimpleDateFormat;
 import java.util.ArrayList;
-import java.util.Date;
 import java.util.List;
-import java.util.Locale;
 
 import retrofit2.Call;
 import retrofit2.Callback;
@@ -46,13 +39,10 @@ public class MainActivity extends AppCompatActivity {
     private List<Post> posts;
     private RecyclerView recyclerView;
     private SwipeRefreshLayout swipeRefreshLayout;
-    private TextView sortButton;
-    private String selectedSort = "recent";
-    private String voterId;
-    private int selectedSortId = R.id.sortRecent;
     private PopupWindow sortPopup;
+    private int selectedSortId = R.id.sortRecent;
     private Call<List<Post>> feedCall;
-
+    private String voterId;
 
     ActivityResultLauncher<Intent> activityResultLauncher = registerForActivityResult(
             new ActivityResultContracts.StartActivityForResult(),
@@ -90,7 +80,7 @@ public class MainActivity extends AppCompatActivity {
         recyclerView.setAdapter(adapter);
 
         swipeRefreshLayout = findViewById(R.id.swipeRefreshFeed);
-        swipeRefreshLayout.setColorSchemeResources(R.color.board_blue);
+        swipeRefreshLayout.setColorSchemeResources(R.color.ku_maroon);
         swipeRefreshLayout.setOnRefreshListener(this::refreshPosts);
 
         if (savedInstanceState != null) {
@@ -120,13 +110,18 @@ public class MainActivity extends AppCompatActivity {
         if (feedCall != null) {
             feedCall.cancel();
         }
-        feedCall = ApiClient.getPostsApi().getPosts(getSortValue(selectedSortId), voterId);
+        String sort = getSortValue(selectedSortId);
+        Log.d("MainActivity", "Requesting posts with sort=" + sort);
+        feedCall = ApiClient.getPostsApi().getPosts(sort, voterId);
         feedCall.enqueue(new Callback<List<Post>>() {
             @Override
             public void onResponse(Call<List<Post>> call, Response<List<Post>> response) {
                 if (call != feedCall) return;
                 feedCall = null;
                 swipeRefreshLayout.setRefreshing(false);
+                int postCount = response.body() == null ? -1 : response.body().size();
+                Log.d("MainActivity", "Posts response HTTP " + response.code()
+                        + ", post count=" + postCount);
                 if (response.isSuccessful() && response.body() != null) {
                     posts.clear();
                     posts.addAll(response.body());
@@ -213,27 +208,21 @@ public class MainActivity extends AppCompatActivity {
         if (itemId == R.id.sortTop) {
             return "top";
         }
-        if (itemId == R.id.sortRecent) {
-            return "recent";
-        }
-        return null;
+        return "recent";
     }
 
     private void submitPost(String content) {
-        ApiClient.getPostsApi()
-                .createPost(new CreatePostRequest(content))
+        ApiClient.getPostsApi().createPost(new CreatePostRequest(content))
                 .enqueue(new Callback<Post>() {
                     @Override
                     public void onResponse(Call<Post> call, Response<Post> response) {
-                        if (response.isSuccessful() && response.body() != null) {
-                            //posts.add(0, response.body());
-                            //adapter.notifyItemInserted(0);
-                            //recyclerView.scrollToPosition(0);
+                        if (response.isSuccessful()) {
+                            Toast.makeText(MainActivity.this, "Post submitted.", Toast.LENGTH_SHORT).show();
                             loadPosts();
                         } else {
                             Toast.makeText(
                                     MainActivity.this,
-                                    "Failed to send post. Server returned error " + response.code(),
+                                    "Post wasn't accepted. Server returned error " + response.code(),
                                     Toast.LENGTH_LONG
                             ).show();
                         }

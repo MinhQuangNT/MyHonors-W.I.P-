@@ -1,8 +1,12 @@
-<resources xmlns:tools="http://schemas.android.com/tools">
-    <!-- Base application theme. -->
+<resources>
     <style name="Base.Theme.YikyakClone_java" parent="Theme.Material3.DayNight.NoActionBar">
-        <!-- Customize your light theme here. -->
-        <!-- <item name="colorPrimary">@color/my_light_primary</item> -->
+        <item name="colorPrimary">@color/ku_maroon</item>
+        <item name="colorOnPrimary">@color/white</item>
+        <item name="colorSecondary">@color/ku_gold</item>
+        <item name="colorOnSecondary">@color/ku_maroon</item>
+        <item name="colorSurface">@color/surface</item>
+        <item name="colorOnSurface">@color/text_primary</item>
+        <item name="android:colorAccent">@color/ku_maroon</item>
     </style>
 
     <style name="Theme.YikyakClone_java" parent="Base.Theme.YikyakClone_java" />

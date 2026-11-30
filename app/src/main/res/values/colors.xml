@@ -1,8 +1,15 @@
-<?xml version="1.0" encoding="utf-8"?>
 <resources>
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
-    <color name="board_blue">#3F51B5</color>
-    <color name="sort_surface">#322827</color>
-    <color name="sort_selected">#802641</color>
+    <color name="ku_maroon">#862633</color>
+    <color name="ku_gold">#F1BE48</color>
+    <color name="page_background">#FAF8F2</color>
+    <color name="surface">#FFFFFFFF</color>
+    <color name="text_primary">#282421</color>
+    <color name="text_secondary">#706761</color>
+    <color name="control_border">#CFC5B5</color>
+    <color name="ripple_maroon">#33862633</color>
+    <color name="ripple_gold">#33F1BE48</color>
+    <color name="sort_surface">#FFFFFFFF</color>
+    <color name="sort_selected">#F1BE48</color>
 </resources>

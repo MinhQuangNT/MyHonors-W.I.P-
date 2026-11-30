@@ -5,13 +5,13 @@
     android:id="@+id/boardScreen"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#F5F5F5">
+    android:background="@color/page_background">
 
     <LinearLayout
         android:id="@+id/boardHeader"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:background="@color/board_blue"
+        android:background="@color/ku_maroon"
         android:gravity="center_vertical"
         android:orientation="horizontal"
         app:layout_constraintEnd_toEndOf="parent"
@@ -37,7 +37,7 @@
             android:background="?attr/selectableItemBackground"
             android:contentDescription="@string/sort_recent"
             android:src="@drawable/ic_sort_recent"
-            app:tint="@color/white" />
+            app:tint="@color/ku_gold" />
     </LinearLayout>
 
     <androidx.swiperefreshlayout.widget.SwipeRefreshLayout
@@ -47,7 +47,7 @@
         app:layout_constraintBottom_toTopOf="@id/fabNewPost"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/tvTitle">
+        app:layout_constraintTop_toBottomOf="@id/boardHeader">
 
         <androidx.recyclerview.widget.RecyclerView
             android:id="@+id/recyclerViewPosts"
@@ -65,6 +65,8 @@
         android:layout_marginBottom="16dp"
         android:contentDescription="New Post"
         android:src="@android:drawable/ic_input_add"
+        app:backgroundTint="@color/ku_maroon"
+        app:tint="@color/white"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent" />
 
