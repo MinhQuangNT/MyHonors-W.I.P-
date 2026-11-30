@@ -1,3 +1,4 @@
+<!-- MainActivity inflates this view for its popup. The menu resource defines the sort choices. -->
 <com.google.android.material.navigation.NavigationView
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"

@@ -1,4 +1,5 @@
 <selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Use the white tint when PostAdapter marks an arrow as selected. -->
     <item android:state_selected="true" android:color="@color/white" />
     <item android:color="#505563" />
 </selector>

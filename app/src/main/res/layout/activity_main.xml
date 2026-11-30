@@ -7,6 +7,7 @@
     android:layout_height="match_parent"
     android:background="@color/page_background">
 
+    <!-- The title and sort button share the header. MainActivity adds status bar padding. -->
     <LinearLayout
         android:id="@+id/boardHeader"
         android:layout_width="0dp"
@@ -40,6 +41,7 @@
             app:tint="@color/ku_gold" />
     </LinearLayout>
 
+    <!-- Wrap the post list so a downward swipe can refresh the feed. -->
     <androidx.swiperefreshlayout.widget.SwipeRefreshLayout
         android:id="@+id/swipeRefreshFeed"
         android:layout_width="0dp"
@@ -57,6 +59,7 @@
             android:padding="8dp" />
     </androidx.swiperefreshlayout.widget.SwipeRefreshLayout>
 
+    <!-- Anchor the New Post button below the feed. -->
     <com.google.android.material.floatingactionbutton.FloatingActionButton
         android:id="@+id/fabNewPost"
         android:layout_width="wrap_content"

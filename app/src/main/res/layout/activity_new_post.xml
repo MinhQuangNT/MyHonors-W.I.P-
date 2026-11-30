@@ -6,7 +6,7 @@
     android:layout_height="match_parent"
     android:background="@color/page_background">
 
-    <!-- Top bar -->
+    <!-- Show the Back, anonymous, and Send controls in the composer header. -->
     <androidx.constraintlayout.widget.ConstraintLayout
         android:id="@+id/topBar"
         android:layout_width="0dp"
@@ -43,6 +43,7 @@
             app:layout_constraintEnd_toStartOf="@id/btnAnonymous"
             app:layout_constraintTop_toTopOf="parent" />
 
+        <!-- The anonymous control is present in the layout. The server currently saves all posts as anonymous. -->
         <ImageButton
             android:id="@+id/btnAnonymous"
             android:layout_width="40dp"
@@ -69,7 +70,7 @@
 
     </androidx.constraintlayout.widget.ConstraintLayout>
 
-    <!-- Text input area -->
+    <!-- Limit the draft to 256 characters while the user types. -->
     <EditText
         android:id="@+id/etPostContent"
         android:layout_width="0dp"
@@ -99,7 +100,7 @@
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent" />
 
-    <!-- Character counter -->
+    <!-- NewPostActivity updates this label whenever the draft changes. -->
     <TextView
         android:id="@+id/tvCharCount"
         android:layout_width="wrap_content"
@@ -112,7 +113,7 @@
         app:layout_constraintBottom_toTopOf="@id/btnAddImage"
         app:layout_constraintStart_toStartOf="parent" />
 
-    <!-- Add image button -->
+    <!-- Placeholder for adding an image. The composer currently sends text. -->
     <LinearLayout
         android:id="@+id/btnAddImage"
         android:layout_width="90dp"

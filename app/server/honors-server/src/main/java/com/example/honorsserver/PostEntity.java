@@ -10,9 +10,11 @@ import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
 
+// map each PostEntity to one row in the posts table.
 @Entity
 @Table(name = "posts")
 public class PostEntity {
+    // generate the post's UUID when JPA first saves it.
     @Id
     @GeneratedValue(strategy = GenerationType.UUID)
     @Column(nullable = false, updatable = false)
@@ -24,16 +26,18 @@ public class PostEntity {
     @Column(nullable = false, length = 256)
     private String content;
 
+    // keep the full creation time for sorting. The controller formats it for display.
     @Column(nullable = false)
     private LocalDateTime createdAt;
 
     @Column(name = "is_from_professor", nullable = false)
     private boolean fromProfessor;
 
-    // Constructor to load database rows.
+    // JPA uses this empty constructor when it loads a post from the database.
     protected PostEntity() {
     }
 
+    // build a new post before saving it to the database.
     public PostEntity(
             String authorName,
             String content,

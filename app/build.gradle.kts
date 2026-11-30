@@ -2,6 +2,7 @@ plugins {
     alias(libs.plugins.android.application)
 }
 
+// Set the Android API levels and build options for the mobile app.
 android {
     namespace = "com.example.yikyakclone_java"
     compileSdk {
@@ -29,6 +30,7 @@ android {
             )
         }
     }
+    // Compile the Android app's Java sources with Java 11 language settings.
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_11
         targetCompatibility = JavaVersion.VERSION_11
@@ -44,6 +46,7 @@ dependencies {
     testImplementation(libs.junit)
     androidTestImplementation(libs.ext.junit)
     androidTestImplementation(libs.espresso.core)
+    // Retrofit sends requests to the server. Its Gson converter reads and writes JSON.
     implementation(libs.retrofit.core)
     implementation(libs.retrofit.gson)
     implementation(libs.swiperefreshlayout)

@@ -24,6 +24,7 @@ import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.server.ResponseStatusException;
 
 
+// handle the feed, post creation, and voting requests sent by the Android app.
 @RestController
 @RequestMapping("/api/posts")
 public class PostController {
@@ -32,11 +33,13 @@ public class PostController {
 
     private final PostsRepository postsRepository;
     private final PostVoteRepository postVoteRepository;
+    // spring supplies the repositories used to read and save posts and votes.
     public PostController(PostsRepository postsRepository, PostVoteRepository postVoteRepository) {
         this.postsRepository = postsRepository;
         this.postVoteRepository = postVoteRepository;
     }
 
+    // load the feed with each post's total score and the requesting viewer's vote.
     @GetMapping
     @Transactional(readOnly = true)
     public List<PostResponse> getPosts(
@@ -48,6 +51,8 @@ public class PostController {
         Map<UUID, Integer> scores = new HashMap<>();
         Map<UUID, Integer> currentVotes = new HashMap<>();
 
+        // Add each vote to its post's score. Save this viewer's vote separately
+        // so the app knows which arrow to highlight.
         for (PostVoteEntity vote : postVoteRepository.findAll()) {
             UUID postId = vote.getPost().getId();
             scores.merge(postId, vote.getValue(), Integer::sum);
@@ -56,15 +61,18 @@ public class PostController {
             }
         }
 
+        // sort Recent by newest first. Use the same order to break ties in Top and Hot.
         Comparator<PostEntity> recentFirst =
                 Comparator.comparing(PostEntity::getCreatedAt).reversed();
         String selectedSort = sort.toLowerCase(Locale.ROOT);
         if ("recent".equals(selectedSort)) {
             posts.sort(recentFirst);
+        // top ranks posts by the sum of their upvotes and downvotes.
         } else if ("top".equals(selectedSort)) {
             posts.sort(Comparator.comparingInt(
                     (PostEntity post) -> scores.getOrDefault(post.getId(), 0)
             ).reversed().thenComparing(recentFirst));
+        // hot adjusts the score using the age of the post. Use one clock time for the whole sort.
         } else if ("hot".equals(selectedSort)) {
             LocalDateTime now = LocalDateTime.now();
             posts.sort(Comparator.comparingDouble(
@@ -74,6 +82,7 @@ public class PostController {
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Sort must be hot, top, or recent.");
         }
 
+        // keep the sorted order when building the response. Use 0 for missing scores or votes.
         return posts.stream()
                 .map(post -> toResponse(
                         post,
@@ -83,12 +92,14 @@ public class PostController {
                 .toList();
     }
 
+    // validate the draft, create a post in the database, and return the saved post.
     @PostMapping
     public ResponseEntity<PostResponse> createPost(@RequestBody CreatePostRequest request) {
         if (request == null || request.content() == null || request.content().isBlank()) {
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Post content can't be empty.");
         }
 
+        // check the length after trimming spaces from both ends of the draft.
         String content = request.content().trim();
         if (content.length() > MAX_POST_LENGTH) {
             throw new ResponseStatusException(
@@ -97,6 +108,7 @@ public class PostController {
             );
         }
 
+        // new posts start as anonymous and have the professor flag set to false.
         PostEntity savedPost = postsRepository.save(new PostEntity(
                 "Anonymous",
                 content,
@@ -104,15 +116,18 @@ public class PostController {
                 false
         ));
 
+        // return HTTP 201 (Created). A brand-new post starts with a score and viewer vote of 0.
         return ResponseEntity.status(HttpStatus.CREATED).body(toResponse(savedPost, 0, 0));
     }
 
+    // save or remove this viewer's vote, then return the updated score.
     @PutMapping("/{postId}/vote")
     @Transactional
     public PostResponse voteOnPost(
             @PathVariable UUID postId,
             @RequestBody VoteRequest request
     ) {
+        // use +1 for upvote, -1 for downvote, and 0 to remove a vote.
         if (request == null || (request.value() != -1 && request.value() != 0 && request.value() != 1)) {
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Vote must be -1, 0, or 1.");
         }
@@ -121,18 +136,22 @@ public class PostController {
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "A voter ID is required.");
         }
 
+        // find the post and look up any vote this viewer already has on it.
         PostEntity post = postsRepository.findById(postId)
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Post not found."));
         var existingVote = postVoteRepository.findByPost_IdAndVoterId(postId, voterId);
 
+        // delete the vote for 0. For an arrow vote, update the existing row or create one.
         if (request.value() == 0) {
             existingVote.ifPresent(postVoteRepository::delete);
         } else if (existingVote.isPresent()) {
+            // JPA tracks changes to the loaded row and writes them automatically.
             existingVote.get().setValue(request.value());
         } else {
             postVoteRepository.save(new PostVoteEntity(post, voterId, request.value()));
         }
 
+        // add up the saved votes and find this viewer's new vote for the response.
         List<PostVoteEntity> votes = postVoteRepository.findAllByPost_Id(postId);
         int score = votes.stream().mapToInt(PostVoteEntity::getValue).sum();
         int currentVote = votes.stream()
@@ -143,6 +162,7 @@ public class PostController {
         return toResponse(post, score, currentVote);
     }
 
+    // treat a missing ID as absent. Convert a valid UUID to the same format every time.
     private String normalizeVoterId(String voterId) {
         if (voterId == null || voterId.isBlank()) {
             return null;
@@ -154,12 +174,15 @@ public class PostController {
         }
     }
 
+    // divide the score by a value that grows with the post's age.
+    // for equal positive scores, the newer post ranks higher.
     private double hotRank(PostEntity post, int score, LocalDateTime now) {
         double ageHours = Math.max(0,
                 Duration.between(post.getCreatedAt(), now).toMinutes() / 60.0);
         return score / Math.pow(ageHours + 2.0, 1.5);
     }
 
+    // turn the database post into the JSON response model with a display-ready timestamp.
     private PostResponse toResponse(PostEntity post, int score, int currentVote) {
         return new PostResponse(
                 post.getId().toString(),
