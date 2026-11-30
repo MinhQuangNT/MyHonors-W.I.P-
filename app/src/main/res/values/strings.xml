@@ -1,5 +1,5 @@
 <resources>
-    <string name="app_name">yikyakClone_java</string>
+    <string name="app_name">MyHonors</string>
     <string name="board_title">Honors Board</string>
     <string name="sort_hot">Hot</string>
     <string name="sort_top">Top</string>
